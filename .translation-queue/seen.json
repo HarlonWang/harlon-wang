@@ -185,12 +185,12 @@
         "discoveredAt": "2026-09-14"
     },
     "https://www.anthropic.com/institute/measuring-pace-of-ai-development": {
-        "lastmod": "2026-10-10T17:15:14.000Z",
+        "lastmod": "2026-11-13T22:37:05.675Z",
         "status": "pending",
         "discoveredAt": "2026-09-21"
     },
     "https://www.anthropic.com/institute/recursive-self-improvement": {
-        "lastmod": "2026-11-06T03:24:40.000Z",
+        "lastmod": "2026-11-13T22:37:05.676Z",
         "status": "outdated",
         "discoveredAt": "2026-06-05",
         "translatedSlug": "when-ai-builds-itself",
