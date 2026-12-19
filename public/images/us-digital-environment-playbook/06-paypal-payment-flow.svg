@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" width="1100" height="470">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1098" height="468" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  
+  <text x="36" y="46" class="t" font-size="22" font-weight="700" fill="#0F172A">美区 PayPal 建号、绑国内卡与 Claude 支付闭环</text>
+  <text x="36" y="72" class="t" font-size="13.5" fill="#64748B">核心原则：全程在 SE3 同设备同家宽 IP 操作，仅用于付款不留余额，姓名与信用卡拼音严格一致</text>
+
+  <!-- Top money flow bar -->
+  <rect x="36" y="96" width="1028" height="84" rx="12" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>
+  <rect x="56" y="114" width="212" height="48" rx="8" fill="#FFFFFF" stroke="#818CF8"/>
+  <text x="162" y="135" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#1E1B4B">国内 Visa / Mastercard</text>
+  <text x="162" y="153" text-anchor="middle" class="t" font-size="11.5" fill="#4338CA">开境外无卡 · 未绑国区</text>
+  <line x1="268" y1="138" x2="298" y2="138" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+
+  <rect x="300" y="114" width="218" height="48" rx="8" fill="#FFFFFF" stroke="#818CF8"/>
+  <text x="409" y="135" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#1E1B4B">美区个人 PayPal</text>
+  <text x="409" y="153" text-anchor="middle" class="t" font-size="11.5" fill="#059669">Currency: USD 原币结算</text>
+  <line x1="518" y1="138" x2="548" y2="138" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+
+  <rect x="550" y="114" width="218" height="48" rx="8" fill="#FFFFFF" stroke="#818CF8"/>
+  <text x="659" y="135" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#1E1B4B">美区 Apple ID</text>
+  <text x="659" y="153" text-anchor="middle" class="t" font-size="11.5" fill="#4338CA">Payment &amp; Shipping 授权</text>
+  <line x1="768" y1="138" x2="798" y2="138" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+
+  <rect x="800" y="114" width="244" height="48" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="922" y="135" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#064E3B">Claude iOS App 内购</text>
+  <text x="922" y="153" text-anchor="middle" class="t" font-size="11.5" fill="#065F46">自动续费 · 同步 Mac CLI</text>
+
+  <!-- 4 Steps -->
+  <rect x="36" y="202" width="244" height="162" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="54" y="230" class="t" font-size="14" font-weight="700" fill="#0F172A">1. 同机 App 注册</text>
+  <text x="54" y="256" class="t" font-size="12.5" fill="#475569">• 确认右上角为 US</text>
+  <text x="54" y="278" class="t" font-size="12.5" fill="#475569">• 先输新 @icloud.com</text>
+  <text x="54" y="298" class="t" font-size="12" fill="#64748B">  （防美国回收号撞旧账）</text>
+  <text x="54" y="322" class="t" font-size="12.5" fill="#475569">• +1 后输 10 位美卡号</text>
+  <text x="54" y="344" class="t" font-size="12.5" fill="#059669">• Red Pocket 秒收 6 位码</text>
+
+  <rect x="298" y="202" width="244" height="162" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="316" y="230" class="t" font-size="14" font-weight="700" fill="#0F172A">2. 姓名与地址对齐</text>
+  <text x="316" y="256" class="t" font-size="12.5" fill="#DC2626" font-weight="700">• Legal Name 填真实拼音</text>
+  <text x="316" y="278" class="t" font-size="12" fill="#64748B">  （必须与信用卡/护照一致）</text>
+  <text x="316" y="302" class="t" font-size="12.5" fill="#475569">• 填可校验免税州地址</text>
+  <text x="316" y="324" class="t" font-size="12.5" fill="#475569">• Apt 选填留空</text>
+  <text x="316" y="346" class="t" font-size="12.5" fill="#475569">• 建号后先点验证邮箱</text>
+
+  <rect x="560" y="202" width="244" height="162" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="578" y="230" class="t" font-size="14" font-weight="700" fill="#0F172A">3. 稳健绑卡验证</text>
+  <text x="578" y="256" class="t" font-size="12.5" fill="#475569">• 路径：Me → Accounts</text>
+  <text x="578" y="278" class="t" font-size="12.5" fill="#475569">  → Banks and cards → +</text>
+  <text x="578" y="302" class="t" font-size="12.5" fill="#475569">• 选 Debit &amp; credit cards</text>
+  <text x="578" y="324" class="t" font-size="12.5" fill="#059669">• 确认 Currency: USD</text>
+  <text x="578" y="346" class="t" font-size="12.5" fill="#475569">• 优先静置后再连 Apple</text>
+
+  <rect x="822" y="202" width="242" height="162" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="840" y="230" class="t" font-size="14" font-weight="700" fill="#0F172A">4. 注册与订阅 Claude</text>
+  <text x="840" y="256" class="t" font-size="12.5" fill="#475569">• SE3 装官方 Claude App</text>
+  <text x="840" y="278" class="t" font-size="12.5" fill="#475569">• 选 Continue with Email</text>
+  <text x="840" y="298" class="t" font-size="12" fill="#64748B">  （别用 Hide My Email）</text>
+  <text x="840" y="322" class="t" font-size="12.5" fill="#475569">• 美卡接码 + 内购升级</text>
+  <text x="840" y="344" class="t" font-size="12.5" fill="#475569">• Mac 同 IP 登 CLI 共用</text>
+
+  <!-- Red warning strip -->
+  <rect x="36" y="384" width="1028" height="60" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <text x="56" y="410" class="t" font-size="13" font-weight="700" fill="#991B1B">3 条防封红线：</text>
+  <text x="158" y="410" class="t" font-size="12.5" fill="#7F1D1D">① 绝不点 PayPal 推广的 Debit Card / Savings / Crypto（立刻触发要 SSN）</text>
+  <text x="158" y="432" class="t" font-size="12.5" fill="#7F1D1D">② 账户只付款不收款、不留余额；③ 刚建号别改密码/退出重登，别用干净家宽反复登录已受限旧 Claude 账号</text>
+
+</svg>

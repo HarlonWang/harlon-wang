@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" width="1100" height="430">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1098" height="428" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  
+  <text x="36" y="46" class="t" font-size="22" font-weight="700" fill="#0F172A">美区 Apple ID 初始化与 iOS 代理客户端选型</text>
+  <text x="36" y="72" class="t" font-size="13.5" fill="#64748B">住宅订阅大量采用 AnyTLS 协议，iOS 客户端必须原生支持 AnyTLS；首次下免费 App 不需要绑卡</text>
+
+  <!-- Left: Apple ID First-time Billing -->
+  <rect x="36" y="98" width="460" height="300" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="54" y="116" width="210" height="26" rx="13" fill="#0F172A"/>
+  <text x="159" y="133" text-anchor="middle" class="t" font-size="12.5" font-weight="700" fill="#FFFFFF">App Store 首次补全账单 4 要点</text>
+
+  <rect x="54" y="156" width="424" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="70" y="177" class="t" font-size="13" font-weight="700" fill="#059669">1. Payment Method：全不勾选</text>
+  <text x="70" y="196" class="t" font-size="12" fill="#475569">Credit Card 和 PayPal 都不点，下免费 App 允许无付款方式</text>
+
+  <rect x="54" y="216" width="424" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="70" y="237" class="t" font-size="13" font-weight="700" fill="#0F172A">2. Billing Address：俄勒冈免税州</text>
+  <text x="70" y="256" class="t" font-size="12" fill="#475569">Street 需写完整街道名（不能只填门牌号），避免消费税</text>
+
+  <rect x="54" y="276" width="424" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="70" y="297" class="t" font-size="13" font-weight="700" fill="#0F172A">3. Billing Phone：仅校验格式、不发码</text>
+  <text x="70" y="316" class="t" font-size="12" fill="#475569">填 3 位区号 + 7 位号码即可；激活美卡后改回真实 Red Pocket 号</text>
+
+  <rect x="54" y="336" width="424" height="48" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="70" y="357" class="t" font-size="12.5" font-weight="700" fill="#3730A3">4. Mail 首次弹窗选 Don't protect Mail activity</text>
+  <text x="70" y="375" class="t" font-size="11.5" fill="#4338CA">避免苹果中继与本地 VPN 叠代理；未订 iCloud+ 无专用代理冲突</text>
+
+  <!-- Right: iOS Proxy Comparison -->
+  <rect x="520" y="98" width="544" height="300" rx="12" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <rect x="538" y="116" width="236" height="26" rx="13" fill="#0284C7"/>
+  <text x="656" y="133" text-anchor="middle" class="t" font-size="12.5" font-weight="700" fill="#FFFFFF">iOS 代理客户端 3 选 1（支持 AnyTLS）</text>
+
+  <!-- Clash Mi -->
+  <rect x="538" y="156" width="508" height="72" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+  <rect x="552" y="168" width="84" height="22" rx="6" fill="#059669"/>
+  <text x="594" y="183" text-anchor="middle" class="t" font-size="11.5" font-weight="700" fill="#FFFFFF">Clash Mi</text>
+  <text x="648" y="183" class="t" font-size="12.5" font-weight="700" fill="#059669">免费 · Mihomo 同源 · 本次实测选用</text>
+  <text x="552" y="206" class="t" font-size="12" fill="#334155">原生吃 AnyTLS / .mrs / 原订阅防泄露 DNS；关闭核心 IPv6 即可开箱用</text>
+  <text x="552" y="222" class="t" font-size="11.5" fill="#D97706">注意：暂无系统原生 Connect On Demand，重启 SE3 后需手动看一眼 VPN 图标</text>
+
+  <!-- Shadowrocket -->
+  <rect x="538" y="238" width="508" height="68" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="552" y="250" width="112" height="22" rx="6" fill="#334155"/>
+  <text x="608" y="265" text-anchor="middle" class="t" font-size="11.5" font-weight="700" fill="#FFFFFF">Shadowrocket</text>
+  <text x="676" y="265" class="t" font-size="12.5" font-weight="700" fill="#0F172A">约 $2.99 · 2.2.65+ 原生支持 AnyTLS</text>
+  <text x="552" y="289" class="t" font-size="12" fill="#475569">支持原生 Connect On Demand 与 UDP 转发，纯备用机开全局模式极省心</text>
+
+  <!-- Stash -->
+  <rect x="538" y="316" width="508" height="68" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="552" y="328" width="84" height="22" rx="6" fill="#4F46E5"/>
+  <text x="594" y="343" text-anchor="middle" class="t" font-size="11.5" font-weight="700" fill="#FFFFFF">Stash</text>
+  <text x="648" y="343" class="t" font-size="12.5" font-weight="700" fill="#0F172A">约 $3.99 · Clash 覆写生态最完整</text>
+  <text x="552" y="367" class="t" font-size="12" fill="#475569">原生支持 AnyTLS + .stoverride YAML 覆写 + Connect On Demand</text>
+
+</svg>

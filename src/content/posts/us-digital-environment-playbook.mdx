@@ -1,0 +1,275 @@
+---
+title: 美区数字环境全链路留档：防泄露网络、美版 SE3、Red Pocket eSIM、美区 Apple ID 与 PayPal 实操
+type: original
+authorship: ai-led
+publishDate: 2026-12-19
+description: 从零搭一套可长期稳定使用海外 AI（如 Claude）的美区隔离环境：纯净家宽防 DNS/IPv6 泄露、美版无锁 iPhone SE3 验机与初始化、Red Pocket $30/年 eSIM 激活与 Wi-Fi Calling、美区 Apple ID 与 AnyTLS 代理、美区 PayPal 绑国内信用卡闭环，全程配图与避坑速查表。
+tags:
+  - 网络
+  - Clash
+  - eSIM
+  - iOS
+  - PayPal
+  - Claude
+---
+
+最终状态：一台 Mac、一台安卓机、一台专用美版无锁 iPhone SE3 共用同一美国洛杉矶家宽单出口 IP，全端 **0 国内 DNS 泄露、0 IPv6 旁路**；SE3 装好 Red Pocket $30/年 eSIM，开启 Wi-Fi Calling 在国内稳定秒收美国短信验证码；美区 Apple ID + 美区 PayPal 成功绑定国内 Visa 信用卡（`Currency: USD` 原币结算），形成可直接订阅 Claude iOS 内购并同步 Mac CLI 的完整闭环。
+
+这篇是个人留档复盘笔记，**尽量用图表达、少堆文字**，按依赖顺序分为五个阶段：**搭好防泄露网络 → 备好美版无锁 iPhone → 激活 Red Pocket eSIM → 初始化美区 Apple ID 与代理 → 注册美区 PayPal 绑卡并接通 Claude**。如果涉及 Mac 上 Clash Verge 与公司 VPN 共存的底层路由原理，可先看前作[《Clash Verge 与公司 VPN 共存》](/posts/clash-verge-with-corporate-vpn/)。
+
+本文示例值（均已脱敏，操作时替换为你的真实信息）：
+
+| 角色 | 示例值 |
+| --- | --- |
+| 固定家宽出口 IP | `203.0.113.10`（Los Angeles） |
+| 公司内网域名 / DNS | `corp.example.com` / `172.16.0.53` |
+| 免税州示例邮编 | `97218`（Portland, OR） |
+| 美国手机示例号 | `+1 (503) 555-0199` |
+| 信用卡卡面拼音 | `ZHANG SAN`（示例） |
+
+---
+
+## 全局：五段依赖链路与三条底线
+
+![端到端全链路总图：从纯净网络到海外 AI 订阅闭环](/images/us-digital-environment-playbook/01-overall-pipeline.svg)
+
+动手前先记住三条核心机制，能省掉 80% 的风控翻车：
+
+- **出口与指纹必须一致**：网络出口、DNS 解析地区、手机时区三者对齐（全部指向同一美国城市），切忌「节点在洛杉矶、DNS 在中国移动、时区在北京」。
+- **单出口固定，拒绝跨 IP 跳变**：只选两条入口共享**同一出口 IP** 的家宽组，避免 `fallback` 组在多 IP 间 60 秒自动横跳。
+- **按依赖顺序推进**：先修好网络泄露再碰激活与注册——先用脏机房 IP 注册留档，后面再换家宽也会背上历史风控分。
+
+---
+
+## 阶段一：搭好纯净防泄露网络（Mac）
+
+**目标**：让 Mac 上所有海外与检测流量统一经单一美国住宅 IP 出去，DNS 零国内泄露、IPv6 零旁路，同时保留公司内网可达，并给 Claude 加上切订阅防呆安全阀。
+
+![Clash Verge 四层防泄露 DNS 架构与 Claude 安全阀](/images/us-digital-environment-playbook/02-dns-architecture.svg)
+
+### 关键操作
+
+1. **收敛配置入口**：清空 Clash Verge 全局 `Merge.yaml` 中的 `dns` 块（仅留 `profile.store-selected: true`），清空单个订阅里的重复子 Merge，UI 里的「DNS 覆写」保持关闭，**统一收口到全局 `Script.js`**。
+2. **关闭基础 IPv6**：Clash Verge「设置 → Clash 设置」关闭 **IPv6**（`config.yaml` 中 `ipv6: false`）；同时在 Chrome `chrome://settings/security` 中关闭 **「使用安全 DNS」**。
+3. **全局 `Script.js` 核心骨架**（跨 5 个订阅通用，不绑死代理组名）：
+
+```javascript
+const CLAUDE_ALLOWED = ["ResiProfileA", "ResiProfileB"]; // 仅干净家宽订阅放行
+const CLAUDE_CORE = [
+  "DOMAIN-SUFFIX,anthropic.com", "DOMAIN-SUFFIX,claude.ai",
+  "DOMAIN-SUFFIX,claude.com", "DOMAIN-SUFFIX,clau.de",
+  "DOMAIN-SUFFIX,claudeusercontent.com", "DOMAIN,cdn.usefathom.com",
+];
+const CLAUDE_AUX = [
+  "DOMAIN-SUFFIX,statsig.com", "DOMAIN-SUFFIX,statsigapi.net",
+  "DOMAIN-SUFFIX,statsigcdn.com", "DOMAIN-SUFFIX,featuregates.org",
+  "DOMAIN-SUFFIX,prodregistryv2.org", "DOMAIN-SUFFIX,sentry.io",
+  "DOMAIN-SUFFIX,intercom.io", "DOMAIN-SUFFIX,intercomcdn.com",
+  "DOMAIN-SUFFIX,challenges.cloudflare.com", "DOMAIN-SUFFIX,hcaptcha.com",
+  "DOMAIN-SUFFIX,stripe.com", "DOMAIN-SUFFIX,stripe.network",
+];
+
+function main(config, profileName) {
+  config.ipv6 = false;
+  const group = getDefaultProxyGroup(config); // 自动读取 MATCH 兜底组
+  const allowClaude = CLAUDE_ALLOWED.includes((profileName || "").trim());
+  const cnDoh = ["https://223.5.5.5/dns-query#DIRECT", "https://120.53.53.53/dns-query#DIRECT"];
+
+  config.dns = {
+    enable: true,
+    ipv6: false,
+    "enhanced-mode": "fake-ip",
+    "fake-ip-range": "28.0.0.1/8", // 避开公司 VPN 的 198.18.0.0/15
+    "fake-ip-filter-mode": "blacklist",
+    "fake-ip-filter": mergeFilter(config.dns?.["fake-ip-filter"], [
+      "+.corp.example.com", "+.lan", "+.local", "localhost", "+.stun.*.*",
+    ]),
+    "respect-rules": true,
+    "default-nameserver": ["223.5.5.5", "119.29.29.29"],
+    "proxy-server-nameserver": ["https://223.5.5.5/dns-query", "https://120.53.53.53/dns-query"],
+    "nameserver-policy": {
+      "+.corp.example.com": ["172.16.0.53#DIRECT"],
+      "geosite:cn,private": cnDoh,
+    },
+    nameserver: ["https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query"],
+  };
+
+  const head = ["DOMAIN-SUFFIX,corp.example.com,DIRECT", "GEOSITE,private,DIRECT", "GEOIP,LAN,DIRECT,no-resolve"];
+  const dohProxy = [`IP-CIDR,1.1.1.1/32,${group},no-resolve`, `IP-CIDR,8.8.8.8/32,${group},no-resolve`];
+  const claude = allowClaude
+    ? [...CLAUDE_CORE, ...CLAUDE_AUX].map(r => `${r},${group}`)
+    : CLAUDE_CORE.map(r => `${r},REJECT`);
+  const tail = ["GEOSITE,cn,DIRECT", "GEOIP,CN,DIRECT,no-resolve"];
+
+  config.rules = [...head, ...dohProxy, ...claude, ...filterMiddle(config.rules), ...tail, `MATCH,${group}`];
+  return config;
+}
+```
+
+### ✅ 验证方法
+
+终端同时测 **TUN 路径** 和 **系统代理 `7897` 路径**：
+
+```sh
+# 1. 出口 IP & IPv6（应只返回单一美国 IPv4，无 IPv6）
+curl -s --max-time 10 https://api64.ipify.org
+
+# 2. 随机子域名 DNS 泄露检测（两条路径都应返回 United States - Google/Cloudflare）
+curl -sL --max-time 10 https://edns.ip-api.com/json
+curl -sL --max-time 10 -x http://127.0.0.1:7897 https://edns.ip-api.com/json
+```
+
+> **踩坑提示**：
+> - **`Merge.yaml` 覆盖灾难**：`Merge.yaml` 会整块替换 `dns.nameserver` 与 `nameserver-policy`，哪怕原订阅自带防泄露 DNS 也会被直接冲回国内 DoH；同时 `config.yaml` 里的 `ipv6: true` 会反盖订阅的 `ipv6: false`。
+> - **规则顺序**：不要把 `GEOSITE,cn,DIRECT` 放最前面，应放在 `MATCH` 之前，避免截胡海外 CDN。
+> - **代理节点挂了会直连吗？** 不会——Mihomo 匹配代理组的连接与 DNS 会直接超时失败，绝不回落 `DIRECT`；真正会裸连的是**手动退出 Clash Verge**。
+
+---
+
+## 阶段二：选购并初始化美版无锁 iPhone
+
+**目标**：准备一台独立隔离的物理硬件承载美区 eSIM、美区 Apple ID 与支付 App，不污染主力机。
+
+![美版无锁 iPhone：到手验机 5 项 + 美区初始化 4 开关](/images/us-digital-environment-playbook/03-iphone-hardware-setup.svg)
+
+### 关键操作
+
+1. **收货前验机**：核对图左 5 项指标（尤其 `No SIM restrictions`、`EID`、`Add eSIM` 入口），并在 AT&T BYOD 与 Red Pocket 官网用 `IMEI2` 确认返回支持 eSIM。
+2. **环境隔离**：按图右完成 4 项系统设置——英文语言、美国地区、关闭定位、关闭 `Background App Refresh`。
+3. **锁死时区**：`Settings → General → Date & Time` 关闭 **`Set Automatically`**，手动选 **`Los Angeles`**。
+
+### ✅ 验证方法
+
+- `Settings → General → About` 确认型号尾号 `LL/A`、`Carrier Lock` 显示 `No SIM restrictions`。
+- 装完 eSIM 并重启后，状态栏时间仍稳定显示洛杉矶时间，未被国内漫游基站拉回 UTC+8。
+
+> **踩坑提示**：升级 iOS 或首次装入 eSIM 连上国内漫游基站后，如果 `Set Automatically` 是开的，基站 NITZ 信号会把手机时间强行改回北京时间，必须关闭自动同步手动锁时区。
+
+---
+
+## 阶段三：购买并激活 Red Pocket $30/年 eSIM
+
+**目标**：用低成本拿到一个长期稳定的美国实体运营商 eSIM 号码（AT&T / GSMA 线路），并在国内稳定接收验证码短信。
+
+![Red Pocket $30/年 eSIM：激活主流程与 3 个真实卡点破局](/images/us-digital-environment-playbook/04-redpocket-esim-flow.svg)
+
+### 关键操作
+
+1. **eBay 官方店下单**：在 `redpocketstore` 选购 `$30 / 360天`（GSMA + `eSIM Phone Kit`），**直接用游客结账**，地址填俄勒冈免税州实付 `$30.00`，坐等邮箱收到含 `Confirmation Code` 的邮件（下单起 90 天内有效）。
+2. **官网激活（挂干净家宽 + 无痕窗口）**：打开 `redpocket.com/activate` → 登录/注册 → 填 `Confirmation Code` + `IMEI2` 点 `Validate` → 确认 `GSMA` → 选 `Get a new number` 填 `97218` → 补填服务地址 → `Submit` 生成 eSIM 二维码。
+3. **扫码装机**：SE3 **插上充电线**、保持 Wi-Fi + 美国家宽 VPN 不断网 → `Settings → Cellular → Add eSIM → Use QR Code` 扫二维码，装完立刻将顶部 **`Cellular Data` 关闭**（`Roaming Off` 保持关闭）。
+4. **开启 Wi-Fi Calling**：单卡模式下入口在 `Settings → Phone → Wi-Fi Calling` → 开启 `Wi-Fi Calling on This iPhone`，按提示填 USPS 可校验的美国地址完成 E911 登记。
+
+### ✅ 验证方法
+
+- 状态栏左上角出现 **`RedPocket...`**（Wi-Fi Calling 已挂上）或国内合作漫游网标识；
+- 用 PayPal 注册短信验证实测能秒收 6 位美国短信验证码。
+
+> **踩坑提示**：
+> - **eBay `MC999` 永久停用**：游客买完后千万别在当天转注册 eBay 新号并立刻改密码、退出重登，极易秒触发永久停用。直接游客结账，激活码在邮箱里独立可用。
+> - **`Activation Failed` 报错**：之前用共享机房 IP + 国内 DNS 泄露提交两次均失败，且客服按条款拒绝境外代激活；切到**阶段一修好的纯净家宽 IP + 零 DNS 泄露 + 无痕模式**后一次通过。
+> - **E911 报错 `RE0009`**：AT&T 会查 USPS 地址库，虚构门牌会让 `Use this address` 变灰；点 `Enter a different address` 填入真实非 P.O. Box 的 USPS 有效地址即可通过（若以后真去美国使用，记得改为当时实际住址）。
+
+---
+
+## 阶段四：初始化美区 Apple ID 与安装支持 AnyTLS 的代理
+
+**目标**：在不绑卡的前提下完成美区 Apple ID 初始化，并在 SE3 上装好兼容 `AnyTLS` 协议的同源代理客户端。
+
+![美区 Apple ID 初始化与 iOS 代理客户端选型](/images/us-digital-environment-playbook/05-appleid-and-ios-proxy.svg)
+
+### 关键操作
+
+1. **首次 App Store 账单补全**：用新注册的美区 `@icloud.com` Apple ID 首次下载免费 App 触发补全页时，**`Credit / Debit Card` 和 `PayPal` 全都不选**；`Street` 写完整街道名，`Phone` 仅校验 3+7 位美国区号格式（不发验证码）。
+2. **安装并配置 Clash Mi**：美区 App Store 免费下载 **Clash Mi**（内置 Mihomo，原生支持家宽订阅常用的 **`AnyTLS`** 协议）→ 导入家宽订阅 → 核心设置里确认 **IPv6 关闭**、**UI DNS 覆写关闭**（直接沿用原订阅防泄露 DNS）→ 固定选单 IP 家宽组并启动。
+3. **系统细节**：Mail App 首次弹窗选 **`Don't protect Mail activity`**（直走当前 VPN，不叠苹果中继）；免费 iCloud 账号本身没有 iCloud+ 专用代理（Private Relay），无需额外处理。
+
+### ✅ 验证方法
+
+- SE3 顶部状态栏同时亮起 `Wi-Fi` + `VPN`；
+- SE3 打开 Safari 无痕浏览跑 DNS 泄露检测页，确认出口 IP 与 Mac 一致且无中国 DNS / IPv6 泄露。
+
+> **踩坑提示**：Clash Mi 的 iOS 版目前未接入系统原生 `Connect On Demand`，VPN 详情页看不到按需连接开关属正常现象；重启 SE3 后先确认顶部 `VPN` 图标亮起再去开 PayPal / Claude（配合阶段二关闭 `Background App Refresh` 可防重启后台裸连）。
+
+---
+
+## 阶段五：注册美区 PayPal、绑国内卡并接通 Claude 订阅
+
+**目标**：用同一台 SE3 和同一家宽 IP 完成美区个人 PayPal 注册、绑定国内 Visa/Mastercard（美元原币结算），再关联美区 Apple ID 走 iOS 内购订阅 Claude。
+
+![美区 PayPal 建号、绑国内卡与 Claude 支付闭环](/images/us-digital-environment-playbook/06-paypal-payment-flow.svg)
+
+### 关键操作
+
+1. **在 SE3 官方 PayPal App 注册**：确认右上角为 **`US`** → 统一入口先填新的 **`@icloud.com` 邮箱**（防美国回收号撞上原号主登录页）→ `+1` 后填 10 位 Red Pocket 号码秒收 6 位验证码。
+2. **填真实法定姓名拼音**：`Legal first / last name` 务必与**国内信用卡卡面及护照拼音一致**（别填英文昵称）；`Apt., ste., bldg.` 选填留空。建号后立刻去邮箱点 **`Confirm my email address`**。
+3. **绑国内 Visa / Mastercard**：进 **`Me → Accounts`** 往下滑找到 **`Banks and cards`** 点右侧 **`+`** → 选 **`Debit and credit cards`**（**不要点**页面推广的 `PayPal Debit Card` / `Savings` / `Crypto`，那些会直接触发要 SSN）。确认卡片未绑过国区 PayPal、已开境外无卡支付，提交绑定。
+4. **核对原币结算并关联 Apple ID**：确认绑卡成功页显示 **`Currency: USD`**（按美元原币结算，避免 PayPal 高汇损）；静置观察后在 SE3 `Settings → Apple Account → Payment & Shipping` 添加 `PayPal` 授权（顺手把账单电话更新为真实 Red Pocket 号），最后在 SE3 官方 Claude App 用 `@icloud.com`（选 `Continue with Email`，别用 `Hide My Email`）注册并走内购升级。
+
+<img
+  src="/images/us-digital-environment-playbook/paypal-card-linked.png"
+  alt="SE3 真机实测：顶部 RedPocket + VPN 正常，国内 Visa 卡绑定美区 PayPal 成功且默认 Currency: USD（卡尾号已脱敏）"
+  style="max-width: 300px; width: 100%; display: block; margin: 1.25rem auto; border-radius: 16px; border: 1px solid #e2e8f0;"
+/>
+
+### ✅ 验证方法
+
+- PayPal 绑卡成功页显示绿色对勾与 **`Currency: USD`**，且邮箱已验证通过；
+- `Payment Preferences → Online payments` 默认首选指向该外币卡。
+
+> **踩坑提示**：
+> - **Legal Name 不匹配**：用英文昵称建号会导致持卡人姓名与信用卡/护照不一致，一旦触发复审极易锁号。
+> - **账户定位**：只用来消费付款，**不收款、不存余额**；刚建号别频繁改密码、退出重登或连续换多张卡试刷。
+
+---
+
+## 支线：三端同步、旧环境清理与免拍照调试
+
+### 支线 A：Mac / Android / iOS 三端防泄露速查
+
+![三端防泄露关键开关速查卡（Mac / Android / iOS）](/images/us-digital-environment-playbook/07-three-platform-cheatsheet.svg)
+
+Android 端使用 **FlClash**（`arm64-v8a`），重点注意三点：App 内「进阶配置 → 网络」开启 **DNS 劫持**、关闭 **IPv6**；手机版覆写脚本把 `fake-ip-range` 恢复标准 `198.18.0.1/16` 并移除公司内网 DNS；小米系统关闭 **「专用 DNS」**，开启 **「始终开启的 VPN」+ 自启动 + 省电无限制 + 任务加锁** 实现重启自启。
+
+### 支线 B：Mac Claude Code 换号前精准清理旧状态
+
+不要直接 `rm -rf ~/.claude`（会误删 `CLAUDE.md`、`settings.json`、`skills/` 与 `memory/`）。精准清理以下 3 处即可：
+
+1. **`~/.claude.json`**：仅删除含旧账号/组织 UUID 的 8 个字段（`knownAccounts`、`groveConfigCache`、`groveChoiceSeenAt`、`passesEligibilityCache`、`privacyCheckup*`、`lowerAutoWindow*`）及旧订阅/实验缓存（`userID`、`cachedFeatureFlags*`、`cachedGrowthBookFeatures*` 等），完好保留 `mcpServers` 与 `projects`。
+2. **`~/.claude/` 认证与待发遥测**：删除 `daemon-auth-status.json`、`daemon-auth-cooldown`、`stats-cache.json`，清空 `telemetry/`（旧号待补发队列）和 `cache/`。
+3. **钥匙串与浏览器**：执行 `/logout` 后用 `security dump-keychain | grep -i claude` 确认 `Claude Code-credentials` 已消失；Chrome 新建独立 Profile 或清空 `claude.ai` / `claude.com` / `anthropic.com` 站点数据。
+
+### 支线 C：iPhone 真机免拍照抓屏（Mac 联动）
+
+在 SE3 打开 `Settings → Privacy & Security → Developer Mode` 并重启确认后，插线连 Mac 即可用 Xcode 自带 `devicectl` 一秒抓无反光原图，无需另拿手机拍屏：
+
+```sh
+xcrun devicectl list devices
+xcrun devicectl device capture screenshot --device <UDID> --destination ./iphone-screen.png
+```
+
+---
+
+## 操作前 Checklist
+
+- [ ] **网络**：已备好单一出口美国住宅 IP 订阅（确认支持协议如 `AnyTLS`/`VLESS`），Mac 上 `api64.ipify.org` 与 `edns.ip-api.com` 双路径验收通过
+- [ ] **浏览器**：Chrome 已关闭「使用安全 DNS」，并为新账号准备了独立 Profile
+- [ ] **硬件**：美版无锁 iPhone（`LL/A` + `No SIM restrictions` + `EID` + `Add eSIM`）已验机，时区锁 `Los Angeles`、定位与后台刷新已关
+- [ ] **邮箱与卡片**：独立的 `@icloud.com` 邮箱已能正常收信；国内 Visa/Mastercard 未绑过国区 PayPal 且已开境外无卡支付
+- [ ] **隔离纪律**：不在干净家宽 IP 上反复登录已受限旧号；非家宽订阅下已配置 Claude `REJECT` 安全阀
+
+---
+
+## 坑速查表
+
+| 症状 | 根因 | 修复方法 | 对应章节 |
+| --- | --- | --- | --- |
+| 代理开了但检测页显示「中国移动 DNS 泄露」 | 全局 `Merge.yaml` 把 `nameserver` 硬覆盖成国内 DoH，或浏览器开了安全 DNS | 清空 `Merge.yaml` DNS，改用 `Script.js` 四层分流（`respect-rules: true` + `1.1.1.1`/`8.8.8.8` IP 型 DoH），关 Chrome 安全 DNS | 阶段一 |
+| 订阅写了 `ipv6: false` 但最终配置仍生效 `true` | Clash Verge 基础 `config.yaml` 中 `ipv6: true` 覆盖了订阅字段 | 在 Clash Verge 设置里关闭 IPv6，并在 `Script.js` 双重强制 `ipv6: false` | 阶段一 |
+| 装完 eSIM / 升级 iOS 后手机变回北京时间 | `Set Automatically` 开启，被国内漫游基站 NITZ 覆盖时区 | `Date & Time` 关闭 `Set Automatically`，手动锁定 `Los Angeles` | 阶段二 |
+| eBay 下单当天账号被 `MC999` 永久停用 | 游客单转注册新号后立刻改密码、退出重登叠加风控 | 直接游客结账不要注册新号；激活码在邮箱内独立有效 90 天 | 阶段三 |
+| Red Pocket 激活最后一步连报 `Activation Failed` | 共享机房 IP + 国内 DNS 泄露触发风控拦截 | 切换纯净家宽 IP、确认无 DNS 泄露后用无痕窗口重试 | 阶段三 |
+| Wi-Fi Calling E911 报 `RE0009` 且按钮变灰 | AT&T 校验 USPS 地址库，虚构门牌查无此址 | 点 `Enter a different address` 填真实非 P.O. Box 的 USPS 有效地址 | 阶段三 |
+| iOS VPN 详情页看不到 `Connect On Demand` | Clash Mi 暂未向系统注册 `NEOnDemandRule` | 关闭 `Background App Refresh`，重启后手动确认顶部 `VPN` 图标，或换 Shadowrocket/Stash | 阶段四 |
+| PayPal 绑卡或注册直接弹窗要求 SSN | 误点了推广的 `PayPal Debit Card` / `Savings` / `Crypto` | 走 `Me → Accounts → Banks and cards → + → Debit and credit cards`，只消费不留余额 | 阶段五 |
+| 小米手机开 FlClash 后仍出现国内 DNS 或后台断连 | 系统默认开启自动「专用 DNS」，且未开自启/始终开启 VPN | 系统关「专用 DNS」，FlClash 开「DNS 劫持」，VPN 设置开「始终开启的 VPN」+ 自启 + 省电无限制 | 支线 A |

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" width="1100" height="540">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1098" height="538" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  
+  <text x="36" y="46" class="t" font-size="22" font-weight="700" fill="#0F172A">Clash Verge 四层防泄露 DNS 架构与 Claude 安全阀</text>
+  <text x="36" y="72" class="t" font-size="13.5" fill="#64748B">放弃 Merge.yaml 硬覆盖，用单一全局 Script.js 统一接管所有订阅的 DNS、IPv6、Sniffer 与规则顺序</text>
+
+  <!-- Left: Before (Red) -->
+  <rect x="36" y="98" width="340" height="286" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <rect x="54" y="114" width="112" height="24" rx="12" fill="#DC2626"/>
+  <text x="110" y="130" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#FFFFFF">修复前 · 泄露根因</text>
+
+  <rect x="54" y="152" width="304" height="62" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="68" y="174" class="t" font-size="13" font-weight="700" fill="#991B1B">1. Merge.yaml 硬覆写 nameserver</text>
+  <text x="68" y="196" class="t" font-size="12" fill="#7F1D1D">原订阅海外 DoH 被覆盖为 223.5.5.5 / 120.53</text>
+
+  <rect x="54" y="226" width="304" height="62" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="68" y="248" class="t" font-size="13" font-weight="700" fill="#991B1B">2. 基础配置强开 ipv6: true</text>
+  <text x="68" y="270" class="t" font-size="12" fill="#7F1D1D">覆盖订阅 ipv6: false，本地宽带 IPv6 旁路直出</text>
+
+  <rect x="54" y="300" width="304" height="66" rx="8" fill="#FEE2E2" stroke="#F87171" stroke-width="1.2"/>
+  <text x="68" y="322" class="t" font-size="13" font-weight="700" fill="#991B1B">结果：出口在美国，DNS 在中国</text>
+  <text x="68" y="344" class="t" font-size="12" fill="#7F1D1D">检测页显示「可能泄露 · 中国移动 DNS」</text>
+  <text x="68" y="360" class="t" font-size="11.5" fill="#991B1B">且 GEOSITE,cn 排在 AI 规则前易截胡 CDN</text>
+
+  <!-- Arrow between left and right -->
+  <line x1="378" y1="241" x2="410" y2="241" stroke="#059669" stroke-width="2.6" marker-end="url(#arrow-green)"/>
+
+  <!-- Right: After (4-Layer DNS) -->
+  <rect x="414" y="98" width="650" height="286" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <rect x="432" y="114" width="196" height="24" rx="12" fill="#059669"/>
+  <text x="530" y="130" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#FFFFFF">修复后 · Script.js 四层 DNS 隔离</text>
+  <text x="644" y="130" class="m" font-size="12" font-weight="600" fill="#065F46">ipv6: false | respect-rules: true</text>
+
+  <!-- Layer 1 -->
+  <rect x="432" y="150" width="614" height="48" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2"/>
+  <rect x="444" y="162" width="130" height="24" rx="6" fill="#E0E7FF"/>
+  <text x="509" y="178" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#3730A3">① 公司内网域名</text>
+  <text x="588" y="171" class="m" font-size="12" fill="#0F172A">+.corp.example.com → 172.16.0.53#DIRECT</text>
+  <text x="588" y="189" class="t" font-size="11.5" fill="#64748B">入 fake-ip-filter + fake-ip-range 避开公司 VPN 网段 (28.0.0.1/8)</text>
+
+  <!-- Layer 2 -->
+  <rect x="432" y="206" width="614" height="48" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2"/>
+  <rect x="444" y="218" width="130" height="24" rx="6" fill="#F1F5F9"/>
+  <text x="509" y="234" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#334155">② 代理节点自身</text>
+  <text x="588" y="227" class="m" font-size="12" fill="#0F172A">proxy-server-nameserver → 223.5.5.5 / 120.53 DoH</text>
+  <text x="588" y="245" class="t" font-size="11.5" fill="#64748B">仅解析机场节点域名本身，直连防解析死循环</text>
+
+  <!-- Layer 3 -->
+  <rect x="432" y="262" width="614" height="48" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2"/>
+  <rect x="444" y="274" width="130" height="24" rx="6" fill="#FEF3C7"/>
+  <text x="509" y="290" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#92400E">③ 国内与私网</text>
+  <text x="588" y="283" class="m" font-size="12" fill="#0F172A">geosite:cn,private → 国内 DoH#DIRECT</text>
+  <text x="588" y="301" class="t" font-size="11.5" fill="#64748B">保障国内访问与 CDN 速度；显式 #DIRECT 避免 Global 模式绕远</text>
+
+  <!-- Layer 4 -->
+  <rect x="432" y="318" width="614" height="52" rx="8" fill="#D1FAE5" stroke="#10B981" stroke-width="1.5"/>
+  <rect x="444" y="332" width="130" height="24" rx="6" fill="#059669"/>
+  <text x="509" y="348" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#FFFFFF">④ 默认/海外域名</text>
+  <text x="588" y="339" class="m" font-size="12" font-weight="700" fill="#064E3B">nameserver → https://1.1.1.1 &amp; 8.8.8.8/dns-query</text>
+  <text x="588" y="359" class="t" font-size="11.5" fill="#065F46">纯 IP 型 DoH + respect-rules: true → 全部经代理出，0 国内查询</text>
+
+  <!-- Bottom: Claude Safety Valve -->
+  <rect x="36" y="406" width="1028" height="106" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="54" y="434" class="t" font-size="14.5" font-weight="700" fill="#0F172A">Claude 切订阅防呆安全阀（规则前置：位于 GEOSITE,cn 之前，保护 18 条核心 + 伴生域名）</text>
+
+  <rect x="54" y="448" width="480" height="48" rx="8" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.2"/>
+  <text x="70" y="469" class="t" font-size="13" font-weight="700" fill="#3730A3">干净家宽订阅（白名单）→ 强制走当前主代理组</text>
+  <text x="70" y="487" class="m" font-size="11.5" fill="#4338CA">anthropic / claude / statsig / sentry / stripe / cloudflare</text>
+
+  <rect x="556" y="448" width="490" height="48" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="572" y="469" class="t" font-size="13" font-weight="700" fill="#991B1B">非家宽/含香港节点订阅 → 核心域名直接 REJECT</text>
+  <text x="572" y="487" class="t" font-size="11.5" fill="#7F1D1D">手滑切到普通机场时自动断网保护，绝不把脏 IP 暴露给 Claude 后台</text>
+
+</svg>

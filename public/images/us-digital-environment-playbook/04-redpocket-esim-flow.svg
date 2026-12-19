@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 490" width="1100" height="490">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1098" height="488" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  
+  <text x="36" y="46" class="t" font-size="22" font-weight="700" fill="#0F172A">Red Pocket $30/年 eSIM：激活主流程与 3 个真实卡点破局</text>
+  <text x="36" y="72" class="t" font-size="13.5" fill="#64748B">购买 eBay 官方店 GSMA eSIM Phone Kit → 官网激活 → 扫码装机 → 开 Wi-Fi Calling → 国内实测收短信</text>
+
+  <!-- 6 horizontal flow nodes -->
+  <rect x="36" y="102" width="150" height="106" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="111" y="128" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#4F46E5">STEP 1</text>
+  <text x="111" y="152" text-anchor="middle" class="t" font-size="14" font-weight="700" fill="#0F172A">eBay 游客下单</text>
+  <text x="111" y="174" text-anchor="middle" class="t" font-size="11.5" fill="#475569">免税州 $30.00</text>
+  <text x="111" y="192" text-anchor="middle" class="t" font-size="11.5" fill="#475569">收激活码邮件</text>
+  <line x1="186" y1="155" x2="208" y2="155" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="210" y="102" width="150" height="106" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="285" y="128" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#4F46E5">STEP 2</text>
+  <text x="285" y="152" text-anchor="middle" class="t" font-size="14" font-weight="700" fill="#0F172A">官网 Validate</text>
+  <text x="285" y="174" text-anchor="middle" class="t" font-size="11.5" fill="#475569">填 Code + IMEI2</text>
+  <text x="285" y="192" text-anchor="middle" class="t" font-size="11.5" fill="#475569">锁定 GSMA 网络</text>
+  <line x1="360" y1="155" x2="382" y2="155" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="384" y="102" width="150" height="106" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="459" y="128" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#4F46E5">STEP 3</text>
+  <text x="459" y="152" text-anchor="middle" class="t" font-size="14" font-weight="700" fill="#0F172A">选号 + E911</text>
+  <text x="459" y="174" text-anchor="middle" class="t" font-size="11.5" fill="#475569">填 ZIP 分配区号</text>
+  <text x="459" y="192" text-anchor="middle" class="t" font-size="11.5" fill="#475569">Submit 出二维码</text>
+  <line x1="534" y1="155" x2="556" y2="155" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="558" y="102" width="150" height="106" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="633" y="128" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#4F46E5">STEP 4</text>
+  <text x="633" y="152" text-anchor="middle" class="t" font-size="14" font-weight="700" fill="#0F172A">扫码装 eSIM</text>
+  <text x="633" y="174" text-anchor="middle" class="t" font-size="11.5" fill="#475569">插电 + VPN 不断网</text>
+  <text x="633" y="192" text-anchor="middle" class="t" font-size="11.5" fill="#475569">切勿中断防码作废</text>
+  <line x1="708" y1="155" x2="730" y2="155" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="732" y="102" width="150" height="106" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="807" y="128" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#4F46E5">STEP 5</text>
+  <text x="807" y="152" text-anchor="middle" class="t" font-size="14" font-weight="700" fill="#0F172A">Wi-Fi Calling</text>
+  <text x="807" y="174" text-anchor="middle" class="t" font-size="11.5" fill="#475569">关 Cellular Data</text>
+  <text x="807" y="192" text-anchor="middle" class="t" font-size="11.5" fill="#475569">开 Phone→Wi-Fi通话</text>
+  <line x1="882" y1="155" x2="904" y2="155" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="906" y="102" width="158" height="106" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="985" y="128" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#059669">DONE ✅</text>
+  <text x="985" y="152" text-anchor="middle" class="t" font-size="14" font-weight="700" fill="#064E3B">国内实测收码</text>
+  <text x="985" y="174" text-anchor="middle" class="t" font-size="11.5" fill="#065F46">顶部显 RedPocket...</text>
+  <text x="985" y="192" text-anchor="middle" class="t" font-size="11.5" fill="#065F46">PayPal 短信秒收</text>
+
+  <!-- Pitfall pointers -->
+  <line x1="111" y1="208" x2="111" y2="256" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-red)"/>
+  <line x1="459" y1="208" x2="459" y2="256" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-red)"/>
+  <line x1="807" y1="208" x2="807" y2="256" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-red)"/>
+
+  <!-- Pitfall 1 -->
+  <rect x="36" y="260" width="324" height="198" rx="12" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <rect x="52" y="276" width="136" height="24" rx="6" fill="#DC2626"/>
+  <text x="120" y="292" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#FFFFFF">卡点 A · eBay MC999</text>
+  <text x="52" y="322" class="t" font-size="13" font-weight="700" fill="#991B1B">症状：建号当天被永久停用</text>
+  <text x="52" y="346" class="t" font-size="12.5" fill="#7F1D1D">根因：游客转注册新号后立刻改密、</text>
+  <text x="52" y="366" class="t" font-size="12.5" fill="#7F1D1D">退出重登，叠机房 IP + 国内卡。</text>
+  <rect x="52" y="384" width="292" height="58" rx="8" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="64" y="406" class="t" font-size="12.5" font-weight="700" fill="#059669">解法：直接游客结账，别转注册！</text>
+  <text x="64" y="428" class="t" font-size="12" fill="#334155">激活码发邮箱独立有效 90 天。</text>
+
+  <!-- Pitfall 2 -->
+  <rect x="388" y="260" width="324" height="198" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="404" y="276" width="166" height="24" rx="6" fill="#D97706"/>
+  <text x="487" y="292" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#FFFFFF">卡点 B · Activation Failed</text>
+  <text x="404" y="322" class="t" font-size="13" font-weight="700" fill="#92400E">症状：最后一步 Submit 连续报错</text>
+  <text x="404" y="346" class="t" font-size="12.5" fill="#78350F">根因：共享机房 IP + 国内 DNS 泄露；</text>
+  <text x="404" y="366" class="t" font-size="12.5" fill="#78350F">人工客服条款拒绝境外代激活。</text>
+  <rect x="404" y="384" width="292" height="58" rx="8" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="416" y="406" class="t" font-size="12.5" font-weight="700" fill="#059669">解法：换纯净家宽 IP + 清 DNS 泄露</text>
+  <text x="416" y="428" class="t" font-size="12" fill="#334155">+ 无痕窗口重试，一次过！</text>
+
+  <!-- Pitfall 3 -->
+  <rect x="740" y="260" width="324" height="198" rx="12" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
+  <rect x="756" y="276" width="150" height="24" rx="6" fill="#EA580C"/>
+  <text x="831" y="292" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#FFFFFF">卡点 C · E911 RE0009</text>
+  <text x="756" y="322" class="t" font-size="13" font-weight="700" fill="#9A3412">症状：Use this address 变灰不可点</text>
+  <text x="756" y="346" class="t" font-size="12.5" fill="#7C2D12">根因：AT&amp;T 校验 USPS 地址库，</text>
+  <text x="756" y="366" class="t" font-size="12.5" fill="#7C2D12">虚拟/不存在门牌匹配失败。</text>
+  <rect x="756" y="384" width="292" height="58" rx="8" fill="#FFFFFF" stroke="#FDBA74"/>
+  <text x="768" y="406" class="t" font-size="12.5" font-weight="700" fill="#059669">解法：点 Enter a different address</text>
+  <text x="768" y="428" class="t" font-size="12" fill="#334155">填 USPS 真实非 P.O. Box 地址即亮。</text>
+
+</svg>

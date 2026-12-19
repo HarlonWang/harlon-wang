@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1098" height="438" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  
+  <text x="36" y="46" class="t" font-size="22" font-weight="700" fill="#0F172A">美版无锁 iPhone：到手验机 5 项 + 美区初始化 4 开关</text>
+  <text x="36" y="72" class="t" font-size="13.5" fill="#64748B">先验机确认硬件与无锁再确认收货；装 eSIM 后务必锁定洛杉矶时区，防止国内漫游基站改回北京时间</text>
+
+  <!-- Left Card: 5 Hardware Checks -->
+  <rect x="36" y="98" width="504" height="310" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="54" y="116" width="166" height="26" rx="13" fill="#0F172A"/>
+  <text x="137" y="133" text-anchor="middle" class="t" font-size="12.5" font-weight="700" fill="#FFFFFF">验机 5 项必查（收货前）</text>
+
+  <text x="54" y="172" class="t" font-size="13.5" font-weight="700" fill="#0F172A">1. 型号尾号：LL/A</text>
+  <text x="260" y="172" class="t" font-size="12.5" fill="#475569">Settings → About 确认为美版零售机</text>
+  <line x1="54" y1="186" x2="520" y2="186" stroke="#E2E8F0"/>
+
+  <text x="54" y="214" class="t" font-size="13.5" font-weight="700" fill="#059669">2. 运营商锁：No SIM restrictions</text>
+  <text x="302" y="214" class="t" font-size="12.5" fill="#475569">EID 下一行，无锁才能自由装 eSIM</text>
+  <line x1="54" y1="228" x2="520" y2="228" stroke="#E2E8F0"/>
+
+  <text x="54" y="256" class="t" font-size="13.5" font-weight="700" fill="#0F172A">3. EID 与 IMEI2 齐全</text>
+  <text x="260" y="256" class="t" font-size="12.5" fill="#475569">核对 Available SIM 的 IMEI2 与实拍一致</text>
+  <line x1="54" y1="270" x2="520" y2="270" stroke="#E2E8F0"/>
+
+  <text x="54" y="298" class="t" font-size="13.5" font-weight="700" fill="#0F172A">4. 蜂窝菜单有 Add eSIM</text>
+  <text x="260" y="298" class="t" font-size="12.5" fill="#475569">无此入口说明非真美版或被魔改，勿激活</text>
+  <line x1="54" y1="312" x2="520" y2="312" stroke="#E2E8F0"/>
+
+  <text x="54" y="340" class="t" font-size="13.5" font-weight="700" fill="#4F46E5">5. 官网 IMEI 兼容性预检</text>
+  <text x="260" y="340" class="t" font-size="12.5" fill="#475569">AT&amp;T BYOD &amp; Red Pocket 返回支持 eSIM</text>
+
+  <rect x="54" y="362" width="466" height="32" rx="6" fill="#EEF2FF"/>
+  <text x="68" y="383" class="t" font-size="12" fill="#3730A3">选型结论：SE3 128G（约 ¥820）带实体卡+eSIM+A15，做备用机性价比最高</text>
+
+  <!-- Right Card: 4 iOS Init Switches -->
+  <rect x="560" y="98" width="504" height="310" rx="12" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <rect x="578" y="116" width="182" height="26" rx="13" fill="#0284C7"/>
+  <text x="669" y="133" text-anchor="middle" class="t" font-size="12.5" font-weight="700" fill="#FFFFFF">美区环境初始化 4 开关</text>
+
+  <rect x="578" y="156" width="468" height="52" rx="8" fill="#FFFFFF" stroke="#BAE6FD"/>
+  <text x="594" y="178" class="t" font-size="13.5" font-weight="700" fill="#0C4A6E">① 系统语言与地区</text>
+  <text x="594" y="198" class="m" font-size="12" fill="#0369A1">Language: English  |  Region: United States</text>
+
+  <rect x="578" y="218" width="468" height="56" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="594" y="240" class="t" font-size="13.5" font-weight="700" fill="#92400E">② 锁死美国时区（防基站改回北京时间）</text>
+  <text x="594" y="261" class="m" font-size="12" fill="#B45309">Date &amp; Time → Set Automatically: OFF → Los Angeles</text>
+
+  <rect x="578" y="284" width="468" height="52" rx="8" fill="#FFFFFF" stroke="#BAE6FD"/>
+  <text x="594" y="306" class="t" font-size="13.5" font-weight="700" fill="#0C4A6E">③ 关闭定位服务</text>
+  <text x="594" y="326" class="m" font-size="12" fill="#0369A1">Privacy &amp; Security → Location Services: OFF</text>
+
+  <rect x="578" y="346" width="468" height="50" rx="8" fill="#FFFFFF" stroke="#BAE6FD"/>
+  <text x="594" y="368" class="t" font-size="13.5" font-weight="700" fill="#0C4A6E">④ 关闭后台 App 刷新（防重启无代理裸连）</text>
+  <text x="594" y="386" class="m" font-size="12" fill="#0369A1">General → Background App Refresh: OFF</text>
+
+</svg>

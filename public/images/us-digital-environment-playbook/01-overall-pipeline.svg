@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1098" height="438" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  
+  <text x="36" y="46" class="t" font-size="22" font-weight="700" fill="#0F172A">端到端全链路总图：从纯净网络到海外 AI 订阅闭环</text>
+  <text x="36" y="72" class="t" font-size="13.5" fill="#64748B">核心原则：先夯实网络与硬件隔离，再按依赖顺序依次解锁手机号、Apple ID、PayPal 与订阅</text>
+
+  <!-- Step 1 -->
+  <rect x="36" y="100" width="184" height="176" rx="12" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>
+  <rect x="52" y="116" width="54" height="22" rx="11" fill="#4F46E5"/>
+  <text x="79" y="131" text-anchor="middle" class="t" font-size="11.5" font-weight="700" fill="#FFFFFF">阶段 1</text>
+  <text x="52" y="164" class="t" font-size="16" font-weight="700" fill="#1E1B4B">纯净住宅网络</text>
+  <text x="52" y="190" class="t" font-size="12.5" fill="#3730A3">• 单一洛杉矶家宽 IP</text>
+  <text x="52" y="212" class="t" font-size="12.5" fill="#3730A3">• 4 层防泄露 DNS</text>
+  <text x="52" y="234" class="t" font-size="12.5" fill="#3730A3">• 全局关闭 IPv6</text>
+  <text x="52" y="256" class="t" font-size="12.5" fill="#3730A3">• 切机场 REJECT 安全阀</text>
+
+  <line x1="220" y1="188" x2="246" y2="188" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+
+  <!-- Step 2 -->
+  <rect x="248" y="100" width="184" height="176" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="264" y="116" width="54" height="22" rx="11" fill="#334155"/>
+  <text x="291" y="131" text-anchor="middle" class="t" font-size="11.5" font-weight="700" fill="#FFFFFF">阶段 2</text>
+  <text x="264" y="164" class="t" font-size="16" font-weight="700" fill="#0F172A">美版无锁 iPhone</text>
+  <text x="264" y="190" class="t" font-size="12.5" fill="#475569">• SE3 128G (LL/A)</text>
+  <text x="264" y="212" class="t" font-size="12.5" fill="#475569">• 无锁 + EID + IMEI2</text>
+  <text x="264" y="234" class="t" font-size="12.5" fill="#475569">• 锁洛杉矶时区/英文</text>
+  <text x="264" y="256" class="t" font-size="12.5" fill="#475569">• 关定位/关后台刷新</text>
+
+  <line x1="432" y1="188" x2="458" y2="188" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+
+  <!-- Step 3 -->
+  <rect x="460" y="100" width="184" height="176" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <rect x="476" y="116" width="54" height="22" rx="11" fill="#059669"/>
+  <text x="503" y="131" text-anchor="middle" class="t" font-size="11.5" font-weight="700" fill="#FFFFFF">阶段 3</text>
+  <text x="476" y="164" class="t" font-size="16" font-weight="700" fill="#064E3B">Red Pocket eSIM</text>
+  <text x="476" y="190" class="t" font-size="12.5" fill="#065F46">• eBay $30/年 GSMA</text>
+  <text x="476" y="212" class="t" font-size="12.5" fill="#065F46">• 家宽无痕激活成功</text>
+  <text x="476" y="234" class="t" font-size="12.5" fill="#065F46">• 开启 Wi-Fi Calling</text>
+  <text x="476" y="256" class="t" font-size="12.5" fill="#065F46">• 实测国内秒收短信</text>
+
+  <line x1="644" y1="188" x2="670" y2="188" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+
+  <!-- Step 4 -->
+  <rect x="672" y="100" width="184" height="176" rx="12" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <rect x="688" y="116" width="54" height="22" rx="11" fill="#0284C7"/>
+  <text x="715" y="131" text-anchor="middle" class="t" font-size="11.5" font-weight="700" fill="#FFFFFF">阶段 4</text>
+  <text x="688" y="164" class="t" font-size="16" font-weight="700" fill="#0C4A6E">美区 Apple ID</text>
+  <text x="688" y="190" class="t" font-size="12.5" fill="#0369A1">• @icloud.com 邮箱</text>
+  <text x="688" y="212" class="t" font-size="12.5" fill="#0369A1">• 俄勒冈免税州账单</text>
+  <text x="688" y="234" class="t" font-size="12.5" fill="#0369A1">• 装 Clash Mi (AnyTLS)</text>
+  <text x="688" y="256" class="t" font-size="12.5" fill="#0369A1">• 下载 PayPal / Claude</text>
+
+  <line x1="856" y1="188" x2="882" y2="188" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+
+  <!-- Step 5 -->
+  <rect x="884" y="100" width="180" height="176" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="900" y="116" width="54" height="22" rx="11" fill="#D97706"/>
+  <text x="927" y="131" text-anchor="middle" class="t" font-size="11.5" font-weight="700" fill="#FFFFFF">阶段 5</text>
+  <text x="900" y="164" class="t" font-size="16" font-weight="700" fill="#78350F">美区 PayPal &amp; AI</text>
+  <text x="900" y="190" class="t" font-size="12.5" fill="#92400E">• 同设备同 IP 建号</text>
+  <text x="900" y="212" class="t" font-size="12.5" fill="#92400E">• 绑国内 Visa (USD)</text>
+  <text x="900" y="234" class="t" font-size="12.5" fill="#92400E">• 授权给美区 Apple ID</text>
+  <text x="900" y="256" class="t" font-size="12.5" fill="#92400E">• iOS 内购订 Claude</text>
+
+  <!-- Bottom 3 key mechanism bars -->
+  <rect x="36" y="304" width="328" height="104" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="54" y="330" class="t" font-size="13.5" font-weight="700" fill="#0F172A">机制 1 · 出口与指纹一致</text>
+  <text x="54" y="354" class="t" font-size="12.5" fill="#475569">Mac 与备用 SE3 固定走同一家宽出口 IP，</text>
+  <text x="54" y="374" class="t" font-size="12.5" fill="#475569">DNS 全走海外代理 DoH，时区锁在洛杉矶，</text>
+  <text x="54" y="394" class="t" font-size="12.5" fill="#475569">消除 IP 跳变与国内外 DNS 撕裂。</text>
+
+  <rect x="386" y="304" width="328" height="104" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="404" y="330" class="t" font-size="13.5" font-weight="700" fill="#0F172A">机制 2 · 绕过网页端卡段拒付</text>
+  <text x="404" y="354" class="t" font-size="12.5" fill="#475569">Claude 网页端 Stripe 会按 BIN 拒中国卡。</text>
+  <text x="404" y="374" class="t" font-size="12.5" fill="#475569">走「国内卡 → 美区 PayPal → 美区 Apple ID</text>
+  <text x="404" y="394" class="t" font-size="12.5" fill="#475569">→ iOS 内购」即可用美元原币自动续费。</text>
+
+  <rect x="736" y="304" width="328" height="104" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="754" y="330" class="t" font-size="13.5" font-weight="700" fill="#0F172A">机制 3 · 成本参考（非月租）</text>
+  <text x="754" y="354" class="t" font-size="12.5" fill="#475569">• 二手美版无锁 SE3 128G：约 ¥820</text>
+  <text x="754" y="374" class="t" font-size="12.5" fill="#475569">• Red Pocket eSIM 年付：$30 / 360 天</text>
+  <text x="754" y="394" class="t" font-size="12.5" fill="#475569">• Clash Mi + 美区 Apple ID + PayPal：$0</text>
+
+</svg>
