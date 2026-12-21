@@ -195,5 +195,10 @@
         "discoveredAt": "2026-06-05",
         "translatedSlug": "when-ai-builds-itself",
         "translatedAt": "2026-06-05"
+    },
+    "https://www.anthropic.com/institute/scaling-agents": {
+        "lastmod": "2026-12-16T15:23:13.779Z",
+        "status": "pending",
+        "discoveredAt": "2026-12-21"
     }
 }
